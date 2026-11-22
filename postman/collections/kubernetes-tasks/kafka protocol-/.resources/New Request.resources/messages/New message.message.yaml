@@ -1,0 +1,28 @@
+$kind: kafka-message
+topic: tasks
+key:
+  contentType: text
+  content: task-100
+value:
+  contentType: json
+  content: "{\r
+
+    \  \"event\": \"task.created\",\r
+
+    \  \"task\": {\r
+
+    \    \"id\": 100,\r
+
+    \    \"title\": \"Tarea enviada desde Postman\",\r
+
+    \    \"completed\": false\r
+
+    \  }\r
+
+    }"
+headers:
+  - key: event-type
+    value: task.created
+    disabled: false
+    description: tipo del evento
+order: 1000
