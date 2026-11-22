@@ -1,0 +1,6 @@
+$kind: kafka-request
+mode: producer
+url:
+  - localhost:29092
+messages: .resources/New Request.resources/messages
+order: 1000

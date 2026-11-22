@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consumer-api
+  labels:
+    app: consumer-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: consumer-api
+  template:
+    metadata:
+      labels:
+        app: consumer-api
+    spec:
+      containers:
+        - name: consumer-api
+          image: 647870083089.dkr.ecr.us-east-2.amazonaws.com/kubernetes-task-api:v2
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "worker.consumer_api:app", "--host", "0.0.0.0", "--port", "8001"]
+          ports:
+            - containerPort: 8001
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: kafka-bootstrap
+            - name: KAFKA_TASKS_TOPIC
+              value: tasks
+            - name: KAFKA_CONSUMER_GROUP
+              value: task-observer-api
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 20
+            periodSeconds: 30

@@ -25,6 +25,10 @@ spec:
               value: production
             - name: STORAGE_BACKEND
               value: postgres
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: kafka-bootstrap
+            - name: KAFKA_TASKS_TOPIC
+              value: tasks
           envFrom:
             - configMapRef:
                 name: task-api-config

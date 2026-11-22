@@ -176,13 +176,13 @@ maximum 3. It does not create another cluster or network resources. Increasing
 capacity allows the API and frontend to leave `Pending` caused by `Too many
 pods`; Pod CPU and memory resources remain the responsibility of their manifests.
 
-![Flujo Terraform, AWS/EKS y Kubernetes](docs/images/terraform-eks-kubernetes-flow.svg)
+![Terraform, AWS/EKS, and Kubernetes flow](docs/images/terraform-eks-kubernetes-flow.svg)
 
 See [`infra/terraform/README.md`](infra/terraform/README.md) for `terraform init`,
 `validate`, `plan`, and, only after reviewing the plan and explicitly confirming,
 `apply`. `apply` was not run and AWS was not modified by this repository change.
 
-### 1. Iniciar Minikube
+### 1. Start Minikube
 
 If Compose is running, stop it first to release the ports:
 

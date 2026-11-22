@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from app.events import build_task_event_publisher
 from app.storage import PostgresTaskStore, StoredTask, storage_backend_name
 
 
@@ -48,6 +49,7 @@ store_lock = Lock()
 postgres_store = (
     PostgresTaskStore(getenv("DATABASE_URL")) if storage_backend_name() == "postgres" else None
 )
+task_event_publisher = build_task_event_publisher()
 
 
 
@@ -76,10 +78,15 @@ def list_tasks() -> list[Task]:
 @app.post("/tasks", response_model=Task, status_code=status.HTTP_201_CREATED)
 def create_task(payload: TaskCreate) -> Task:
     if postgres_store is not None:
-        return as_task(postgres_store.create(payload.title))
+        task = as_task(postgres_store.create(payload.title))
+        if task_event_publisher:
+            task_event_publisher.publish_created(task.model_dump())
+        return task
     with store_lock:
         task = Task(id=next(task_ids), title=payload.title)
         tasks[task.id] = task
+        if task_event_publisher:
+            task_event_publisher.publish_created(task.model_dump())
         return task
 
 
