@@ -1,0 +1,29 @@
+$kind: http-request
+url: http://localhost:8000/api/v1/missions
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"client_reference\": \"ASTERIA-POSTMAN-001\",\r
+
+    \    \"site_code\": \"BA-CENTER\",\r
+
+    \    \"observation_window\": {\r
+
+    \        \"start\": \"2026-11-30T12:00:00Z\",\r
+
+    \        \"end\": \"2026-11-30T12:10:00Z\"\r
+
+    \    },\r
+
+    \    \"product\": \"RGB\",\r
+
+    \    \"priority\": 2\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: AAPTaEwqdi-jCM-6CFuMKvuYEug..xmJYHlwQHQd12AhjFkREg0TkKcpZyNAephY3vyg9T_hqbTxRrQedhqJg-yvJc4M205MdjgYq7TPyUq8FkyF_O-v3DDBv4kuvbhf0ZTzSA_gD7OLwsZ4IuicinIayEqtpeO749GU9rpO271f-pHkdk_MDQw3F5TrNG-Vcw_29ebHvXk_VY69J2qpqFrwnL1sus7IeP0tBhfqpVCqVOvxrvaWK355N2w33-ZGglVcLS9uXbMYM0aY_nxNofGI.AT1_rryWSUYy
+order: 4000

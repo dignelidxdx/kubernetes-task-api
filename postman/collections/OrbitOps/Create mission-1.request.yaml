@@ -1,0 +1,11 @@
+$kind: http-request
+name: Create mission
+url: http://localhost:8000/api/v1/missions/:id
+method: GET
+pathVariables:
+  id: 46106343-1f1f-4374-84b2-1c5dfb214010
+auth:
+  type: bearer
+  credentials:
+    token: orbitops-local-demo-token
+order: 1000

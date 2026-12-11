@@ -1,0 +1,5 @@
+$kind: http-request
+name: mail healthz
+url: http://localhost:8082/v1/content/8e0f8a9a-0000-4000-8000-000000000007/likes
+method: GET
+order: 1676

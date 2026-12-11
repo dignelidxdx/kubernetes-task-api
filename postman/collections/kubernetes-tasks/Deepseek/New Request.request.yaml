@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:35000/v1/chat/completions
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"model\": \"deepseek-r1:1.5b\",\r
+
+    \    \"messages\": [\r
+
+    \        {\r
+
+    \            \"role\": \"user\",\r
+
+    \            \"content\": \"What is toleration in kubernetes context\"\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+order: 1000
